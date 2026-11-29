@@ -112,7 +112,7 @@ job-internship-portal/
 │   ├── src/
 │   │   ├── config/                   # MongoDB connection (no silent fallback in prod) & JWT helpers
 │   │   ├── controllers/              # Auth, Jobs, Companies, Applications, SavedJobs, Stats, Admin
-│   │   ├── middleware/               # protect, authorize, rate limiters, error middleware
+│   │   ├── middleware/               # protect, authorize, database readiness guard (503), rate limiters, error middleware
 │   │   ├── models/                   # User, Company, Job, Application, SavedJob
 │   │   ├── routes/                   # Express API routers
 │   │   ├── seed/                     # Idempotent database seeder (50 companies, 52 listings, demo accounts)
@@ -195,7 +195,7 @@ npm run dev            # Starts Vite dev server on http://localhost:5173
 
 1. **Backend Web Service (`job-portal-api`):**
    - Root Directory: `server` | Build Command: `npm install` | Start Command: `npm start` | Health Check Path: `/api/health`
-   - Required Environment Variables: `NODE_ENV=production`, `ALLOW_IN_MEMORY_DB=false`, `PORT=5000` (or Render default), `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://job-portal-web-8a3p.onrender.com`, and `SMTP_*` / `EMAIL_FROM`.
+   - Required Environment Variables: `NODE_ENV=production`, `ALLOW_IN_MEMORY_DB=false`, `PORT=5000` (or Render default), `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://job-portal-web-8a3p.onrender.com`, and `SMTP_*` / `EMAIL_FROM` (optional; enables live password-reset email delivery).
 2. **Frontend Static Site (`job-portal-web`):**
    - Root Directory: `client` | Build Command: `npm install && npm run build` | Publish Directory: `dist`
    - Environment Variable: `VITE_API_URL=https://job-portal-api-halo.onrender.com/api`

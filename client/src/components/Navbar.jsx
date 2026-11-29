@@ -63,7 +63,7 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
+        <div className="flex items-center justify-between h-16 gap-2 lg:gap-4">
           {/* Logo & Brand */}
           <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
             <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm group-hover:bg-brand-700 transition-colors">
@@ -73,7 +73,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 min-w-0">
             <NavLink to="/jobs" className={navLinkClass}>Jobs</NavLink>
             <NavLink to="/internships" className={navLinkClass}>Internships</NavLink>
             <NavLink to="/companies" className={navLinkClass}>Companies</NavLink>

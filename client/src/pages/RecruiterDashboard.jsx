@@ -558,7 +558,8 @@ const RecruiterDashboard = () => {
                             className="inline-flex items-center gap-1.5 font-bold text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-1 rounded-lg transition-colors whitespace-nowrap"
                           >
                             <Users className="w-3.5 h-3.5" />
-                            {job.applicantCount || 0} Applicants
+                            {job.applicantCount || 0}{' '}
+                            {(job.applicantCount || 0) === 1 ? 'Applicant' : 'Applicants'}
                           </button>
                         </td>
                         <td className="py-4 px-6 text-right whitespace-nowrap space-x-1">

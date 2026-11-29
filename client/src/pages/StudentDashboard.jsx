@@ -34,6 +34,19 @@ const TABS = [
   { id: 'settings', label: 'Account Settings', icon: Settings }
 ];
 
+const computeProfileCompletion = (currentUser) => {
+  if (!currentUser) return 0;
+  const p = currentUser.profile || {};
+  let points = 0;
+  if (currentUser.name) points += 1;
+  if (p.headline || p.bio) points += 1;
+  if (p.phone) points += 1;
+  if (Array.isArray(p.skills) && p.skills.length > 0) points += 1;
+  if (Array.isArray(p.education) && p.education.length > 0) points += 1;
+  if (p.resumeUrl) points += 1;
+  return Math.round((points / 6) * 100);
+};
+
 const StudentDashboard = () => {
   const { user, updateProfile, refreshSavedJobs } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -214,7 +227,7 @@ const StudentDashboard = () => {
     }
   };
 
-  const profileCompletion = stats?.profileCompletion ?? 0;
+  const profileCompletion = stats?.profileCompletion ?? computeProfileCompletion(user);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
