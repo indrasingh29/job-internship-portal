@@ -153,9 +153,10 @@ job-internship-portal/
 | `SMTP_HOST` | Yes (production) | SMTP server hostname for password reset emails |
 | `SMTP_PORT` | No (default `587`) | SMTP port |
 | `SMTP_SECURE` | No (default `false`) | Set `true` for TLS on port `465` |
-| `SMTP_USER` | Yes (production) | SMTP username |
-| `SMTP_PASS` | Yes (production) | SMTP password or app password |
+| `SMTP_USER` | Conditional | SMTP username |
+| `SMTP_PASS` | Conditional | SMTP password or app password |
 | `EMAIL_FROM` | No | Sender address for transactional emails |
+| `RESEND_API_KEY` | Optional | Resend HTTPS API key (Port `443`; works on Render Free tier where outbound SMTP ports `25`/`465`/`587` are blocked) |
 
 ### Frontend (`client/.env`)
 

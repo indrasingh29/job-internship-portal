@@ -370,9 +370,15 @@ const forgotPassword = async (req, res, next) => {
       await user.save({ validateBeforeSave: false });
       console.error(`[Auth] Failed to deliver password reset email: ${emailErr.message}`);
 
-      return res.status(500).json({
+      const isNetworkTimeout =
+        /timeout|ETIMEDOUT|ECONNREFUSED|ENOTFOUND|ESOCKET/i.test(emailErr.message || '') ||
+        /ETIMEDOUT|ECONNREFUSED|ESOCKET/i.test(emailErr.code || '');
+
+      return res.status(isNetworkTimeout ? 503 : 500).json({
         success: false,
-        message: 'Unable to send password reset email right now. Please try again later.'
+        message: isNetworkTimeout
+          ? 'Email delivery service is temporarily unreachable (outbound SMTP connection timed out). Please try again later.'
+          : 'Unable to send password reset email right now. Please try again later.'
       });
     }
   } catch (error) {
