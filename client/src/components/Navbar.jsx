@@ -73,7 +73,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 min-w-0">
+          <nav className="hidden lg:flex items-center gap-1">
             <NavLink to="/jobs" className={navLinkClass}>Jobs</NavLink>
             <NavLink to="/internships" className={navLinkClass}>Internships</NavLink>
             <NavLink to="/companies" className={navLinkClass}>Companies</NavLink>
@@ -90,7 +90,7 @@ const Navbar = () => {
           </nav>
 
           {/* Right Section: Auth State / Profile Dropdown */}
-          <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
                 {isRecruiter && (
@@ -214,7 +214,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu trigger */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center lg:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -229,7 +229,7 @@ const Navbar = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+        <div className="lg:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
           <NavLink to="/" onClick={() => setMobileMenuOpen(false)} className={mobileLinkClass}>
             Home
           </NavLink>
