@@ -48,15 +48,37 @@ const createTransporter = () => {
   });
 };
 
+const UNVERIFIABLE_FREE_EMAIL_DOMAINS = /^(gmail\.com|googlemail\.com|yahoo\.com|outlook\.com|hotmail\.com|live\.com|icloud\.com|aol\.com|proton\.me|protonmail\.com|jobportal\.local)$/i;
+
+const resolveResendFromAddress = (fallbackFrom) => {
+  const explicitResendFrom = (process.env.RESEND_FROM || '').trim();
+  if (explicitResendFrom) return explicitResendFrom;
+
+  const candidate = (fallbackFrom || '').trim();
+  const emailMatch = candidate.match(/<([^>]+)>/);
+  const rawEmail = (emailMatch ? emailMatch[1] : candidate).trim();
+  const domain = rawEmail.includes('@') ? rawEmail.split('@')[1].toLowerCase() : '';
+
+  if (domain && !UNVERIFIABLE_FREE_EMAIL_DOMAINS.test(domain)) {
+    return candidate;
+  }
+
+  return 'onboarding@resend.dev';
+};
+
+const formatFromHeader = (address) => (address.includes('<') ? address : `JobPortal <${address}>`);
+
 const sendViaResend = async ({ fromAddress, to, subject, text, html }) => {
+  const resendSender = resolveResendFromAddress(fromAddress);
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${process.env.RESEND_API_KEY.trim()}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      from: `JobPortal <${fromAddress}>`,
+      from: formatFromHeader(resendSender),
       to: [to],
       subject,
       text,
@@ -143,6 +165,7 @@ module.exports = {
   sendPasswordResetEmail,
   isSmtpConfigured,
   isEmailConfigured,
+  resolveResendFromAddress,
   getLastTestEmail,
   clearTestOutbox
 };

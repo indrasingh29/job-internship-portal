@@ -157,6 +157,7 @@ job-internship-portal/
 | `SMTP_PASS` | Conditional | SMTP password or app password |
 | `EMAIL_FROM` | No | Sender address for transactional emails |
 | `RESEND_API_KEY` | Optional | Resend HTTPS API key (Port `443`; works on Render Free tier where outbound SMTP ports `25`/`465`/`587` are blocked) |
+| `RESEND_FROM` | Optional | Verified Resend sender address (defaults to `onboarding@resend.dev` when `EMAIL_FROM` is an unverified webmail domain) |
 
 ### Frontend (`client/.env`)
 
